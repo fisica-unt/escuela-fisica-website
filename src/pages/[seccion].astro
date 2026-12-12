@@ -17,7 +17,6 @@ export const getStaticPaths = (() => sections.map((section) => ({
 }))) satisfies GetStaticPaths;
 
 const { section } = Astro.props;
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const facultyWithPapers = faculty.map((person) => ({
   ...person,
   papers: publications.filter((paper) => paper.faculty.includes(person.id)),
