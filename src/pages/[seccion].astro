@@ -17,6 +17,20 @@ export const getStaticPaths = (() => sections.map((section) => ({
 
 const { section } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const facultyWithPapers = faculty.map((person) => ({
+  ...person,
+  papers: publications.filter((paper) => paper.faculty.includes(person.id)),
+})).sort((a, b) => {
+  const priority = (person: typeof a) => Number(Boolean(person.orcid)) + Number(person.papers.length > 0);
+  return priority(b) - priority(a) || a.name.localeCompare(b.name, 'es');
+});
+const extraLinks: Record<string, { href: string; label: string }> = {
+  malla: { href: '#curriculo', label: 'Consultar cursos, créditos y requisitos' },
+  curriculo: { href: 'https://cefunt.lat/academico/#silabos', label: 'Consultar sílabos disponibles' },
+  horario: { href: 'https://suv.unitru.edu.pe/', label: 'Confirmar en el SUV' },
+  'proyectos-investigacion': { href: 'https://insin.unitru.edu.pe/?p=5680', label: 'Grupo de Investigación en Física Teórica' },
+  tesis: { href: 'https://cefunt.lat/academico/#tesis', label: 'Guías de tesis en CEFUNT' },
+};
 const diagrams: Record<string, string> = {
   mision: 'M9 37 26 19l14 5 16-15M49 9h7v7M9 47h42M17 42v5m13-9v9m13-17v17',
   vision: 'M5 31s10-15 27-15 27 15 27 15-10 15-27 15S5 31 5 31Z M40 31a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z',
@@ -60,30 +74,28 @@ const diagrams: Record<string, string> = {
               <p>{entry.text}</p>
               {entry.id === 'historia' && <div class="history-copy">{details.historia.map((paragraph) => <p>{paragraph}</p>)}</div>}
               {entry.id !== 'historia' && details[entry.id] && <ul class="entry-details">{details[entry.id].map((point) => <li>{point}</li>)}</ul>}
-              {entry.id === 'malla' && <a class="text-link" href="#curriculo">Consultar cursos, créditos y requisitos</a>}
               {(entry.id === 'curriculo' || entry.id === 'horario' || entry.id === 'laboratorios') && <AcademicDetails kind={entry.id} />}
               {entry.id === 'organigrama' && <figure class="org-chart"><Image src={orgChart} widths={[600, 1057]} sizes="(max-width: 760px) 90vw, 70vw" format="webp" alt="Organigrama de la Facultad. El Consejo de Facultad precede al Decanato. El Decanato reúne la Secretaría Académica, Secretaría de Facultad, Biblioteca, departamentos y escuelas profesionales." loading="lazy" /></figure>}
               {(entry.id === 'documentos-uraa' || entry.id === 'fut' || entry.id === 'tasas') && <Documents kind={entry.id} />}
-              {entry.url && <a class="text-link" href={entry.url}>{entry.link}</a>}
-              {entry.id === 'curriculo' && <a class="text-link" href="https://cefunt.lat/academico/#silabos">Consultar sílabos disponibles</a>}
-              {entry.id === 'horario' && <a class="text-link secondary-link" href="https://suv.unitru.edu.pe/">Confirmar en el SUV</a>}
-              {entry.id === 'proyectos-investigacion' && <a class="text-link secondary-link" href="https://insin.unitru.edu.pe/?p=5680">Grupo de Investigación en Física Teórica</a>}
-              {entry.id === 'tesis' && <a class="text-link secondary-link" href="https://cefunt.lat/academico/#tesis">Guías de tesis en CEFUNT</a>}
+              {(entry.url || extraLinks[entry.id]) && (
+                <div class="entry-links">
+                  {entry.id === 'malla' && <a class="text-link" href={extraLinks.malla.href}>{extraLinks.malla.label}</a>}
+                  {entry.url && <a class="text-link" href={entry.url}>{entry.link}</a>}
+                  {entry.id !== 'malla' && extraLinks[entry.id] && <a class="text-link" href={extraLinks[entry.id].href}>{extraLinks[entry.id].label}</a>}
+                </div>
+              )}
               {entry.id === 'docentes' && (
                 <>
                   <a class="text-link" href={facultySource}>Fuente del directorio · CEFUNT</a>
                   <div class="faculty-list">
-                    {faculty.toSorted((a, b) => a.name.localeCompare(b.name, 'es')).map((person) => {
-                      const papers = publications.filter((paper) => paper.faculty.includes(person.id));
-                      return (
+                    {facultyWithPapers.map((person) => (
                         <div class="faculty-card" id={person.id}>
                           <h3>{person.name}</h3>
                           {person.area && <p>{person.area}</p>}
                           {person.orcid && <a href={person.orcid} aria-label={`ORCID de ${person.name}`}>ORCID</a>}
-                          {papers.length > 0 && <ul>{papers.map((paper) => <li><a href={paper.url}>{paper.title}</a></li>)}</ul>}
+                          {person.papers.length > 0 && <ul>{person.papers.map((paper) => <li><a href={paper.url}>{paper.title}</a></li>)}</ul>}
                         </div>
-                      );
-                    })}
+                    ))}
                   </div>
                 </>
               )}
