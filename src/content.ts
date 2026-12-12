@@ -53,10 +53,8 @@ export const sections: Section[] = [
       ] },
       { title: 'Personal', entries: [
         { id: 'docentes', title: 'Plana docente', text: 'Directorio de referencia recopilado por el Centro de Estudiantes de Física. Consulta las líneas de trabajo, los perfiles ORCID disponibles y los artículos enlazados.' },
-        { id: 'administrativos', title: 'Personal administrativo', text: 'Consulta al Decanato por la secretaría o el responsable del trámite que necesitas realizar.', url: facultyContact, link: 'Consultar al Decanato' },
       ] },
       { title: 'Comités y acompañamiento', entries: [
-        { id: 'calidad', title: 'Calidad, autoevaluación y acreditación', text: 'Consulta los recursos institucionales de gestión de la calidad. La Facultad puede confirmar la conformación del comité de la Escuela.', url: 'https://calidad.unitru.edu.pe/', link: 'Oficina de Gestión de la Calidad' },
         { id: 'coteccu', title: 'COTECCU', text: 'Consulta las resoluciones de la UNT o solicita a la Facultad la designación vigente del comité.', url: regulations, link: 'Buscar resoluciones' },
         { id: 'tutoria', title: 'Consejería y tutoría', text: 'El currículo describe la tutoría y la consejería académica. La Facultad puede orientar sobre la asignación de tutores del semestre.' },
         { id: 'egresados', title: 'Seguimiento al egresado', text: 'El currículo describe el registro y seguimiento de egresados como parte de la gestión del programa.' },
@@ -73,7 +71,7 @@ export const sections: Section[] = [
       { title: 'Recursos del semestre', entries: [
         { id: 'laboratorios', title: 'Laboratorios', text: 'La UNT documenta equipamiento de Física General para prácticas de mecánica, electricidad, electrónica y termodinámica.', url: 'https://unitru.edu.pe/noticia_item?IDNoticia=1176', link: 'Fuente del equipamiento' },
         { id: 'biblioteca', title: 'Biblioteca', text: 'Busca libros y material bibliográfico en el catálogo de la Universidad Nacional de Trujillo.', url: 'https://biblioteca.unitru.edu.pe/', link: 'Abrir biblioteca UNT' },
-        { id: 'horario', title: 'Horarios', text: 'Revisa en esta página los cursos, turnos, docentes y aulas del semestre. Tu horario de matrícula se confirma en el SUV.', url: `${cef}#horarios`, link: 'Ver horarios en CEFUNT' },
+        { id: 'horario', title: 'Horarios de clase por ciclo', text: 'Revisa en esta página los cursos, turnos, docentes y aulas del semestre. Tu horario de matrícula se confirma en el SUV.', url: `${cef}#horarios`, link: 'Ver horarios en CEFUNT' },
         { id: 'encuesta', title: 'Encuesta docente', text: 'Accede al portal de encuestas de la UNT. La disponibilidad depende del periodo académico.', url: 'https://encuestas.unitru.edu.pe/', link: 'Abrir portal de encuestas' },
       ] },
     ],
@@ -92,8 +90,11 @@ export const sections: Section[] = [
     ],
   },
   {
-    id: 'servicios', title: 'Servicios', description: 'Trámites, movilidad académica y oportunidades.',
+    id: 'servicios', title: 'Servicios', description: 'Atención administrativa, trámites y movilidad académica.',
     groups: [
+      { title: 'Atención', entries: [
+        { id: 'horario-atencion', title: 'Horario de atención administrativa', text: 'De lunes a viernes, de 8:00 a. m. a 2:00 p. m.' },
+      ] },
       { title: 'Trámites', entries: [
         { id: 'tasas', title: 'Tasas educativas', text: 'Consulta en la tabla los conceptos y montos que figuran en el documento adjunto.' },
         { id: 'fut', title: 'Formato Único de Trámite', text: 'El F-001 permite presentar una solicitud a la Facultad u oficina responsable. El formulario es de distribución gratuita.' },
@@ -112,24 +113,28 @@ export const publications = [
     title: 'Campo magnético y nanopartículas de plata y oro por ablación láser',
     authors: 'M. A. Valverde-Alva, J. F. Agreda-Delgado, J. A. Vega-González, J. C. Rodríguez-Soto, J. C. Idrogo-Córdova, L. M. Angelats-Silva y C. W. Aldama-Reyna',
     journal: 'MOMENTO · 2021', url: 'https://doi.org/10.15446/mo.n63.91515',
+    pdf: 'https://revistas.unal.edu.co/index.php/momento/article/download/91515/80271',
     faculty: ['miguel-angel-valverde-alva', 'jhenry-fidel-agreda-delgado', 'julio-cesar-idrogo-cordova', 'luis-manuel-angelats-silva'],
   },
   {
     title: 'Producción y modificación de coloides de plata mediante ablación láser',
     authors: 'J. M. Rivera-Esteban, M. A. Valverde-Alva y C. W. Aldama-Reyna',
     journal: 'MOMENTO · 2019', url: 'https://doi.org/10.15446/mo.n59.77043',
+    pdf: 'https://revistas.unal.edu.co/index.php/momento/article/download/77043/71447',
     faculty: ['miguel-angel-valverde-alva'],
   },
   {
     title: 'Temperatura de sustrato y propiedades de películas delgadas de nitruro de molibdeno',
     authors: 'J. N. Valdivia Rodas, S. Jáuregui Rosas, P. De La Cruz Rodríguez, M. E. Guevara Vera y A. F. Talledo Coronado',
     journal: 'Revista de la Sociedad Química del Perú · Vol. 85', url: 'https://revistas.sqperu.org.pe/index.php/revistasqperu/article/view/255',
+    pdf: 'https://revistas.sqperu.org.pe/index.php/revistasqperu/article/download/255/222',
     faculty: ['pedro-ever-de-la-cruz-rodriguez', 'manuel-enrique-guevara-vera'],
   },
   {
     title: 'Probabilidad de creación de quarks pesados en la aniquilación electrón-positrón',
     authors: 'C. G. Moya Egoavil y A. I. Rivasplata Mendoza',
     journal: 'Ciencia y Tecnología · 2021', url: 'https://revistas.unitru.edu.pe/index.php/PGM/article/view/4077',
+    pdf: 'https://revistas.unitru.edu.pe/index.php/PGM/article/download/4077/4585',
     faculty: ['carlos-gabriel-moya-egoavil', 'antonio-isaias-rivasplata-mendoza'],
   },
 ];
