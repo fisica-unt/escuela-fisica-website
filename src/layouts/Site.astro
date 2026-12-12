@@ -5,7 +5,7 @@ import '../styles/site.css';
 import { Image, getImage } from 'astro:assets';
 import logo from '../assets/logo-fisica.png';
 import awardPhoto from '../assets/equipo-quanta.jpg';
-import { sections, transparency, complaints, admission, facultyContact, campus } from '../content';
+import { sections, transparency, complaints, admission, curriculumMap, facultyContact, campus } from '../content';
 interface Props { title: string; description: string; active?: string }
 const { title, description, active } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -53,11 +53,11 @@ const photo = new URL(socialImage.src, canonical);
           <details class="nav-group">
             <summary class:list={[{ current: active === section.id }]}>{section.title}</summary>
             <div class="nav-panel">
-              <a class="overview" href={`${base}/${section.id}/`}>Ver ${""}{section.title.toLocaleLowerCase('es')}</a>
+              <a class="overview" href={`${base}/${section.id}/`}>{`Ver ${section.title.toLocaleLowerCase('es')}`}</a>
               {section.groups.map((group) => (
                 <div class="nav-links">
                   <strong>{group.title}</strong>
-                  {group.entries.map((entry) => <a href={`${base}/${section.id}/#${entry.id}`}>{entry.title}</a>)}
+                  {group.entries.map((entry) => <a href={entry.id === 'malla' ? curriculumMap : `${base}/${section.id}/#${entry.id}`}>{entry.title}</a>)}
                 </div>
               ))}
             </div>
@@ -69,10 +69,24 @@ const photo = new URL(socialImage.src, canonical);
   </header>
   <main id="contenido"><slot /></main>
   <footer>
-    <div class="wrap footer-main">
-      <div><strong>Escuela Profesional de Física</strong><p>Universidad Nacional de Trujillo</p></div>
-      <div><a href={facultyContact}>facfym@unitru.edu.pe</a><a href={campus}>Mapa del campus</a></div>
-      <div><a href={transparency}>Transparencia y acceso a la información</a><a href={complaints}>Libro de Reclamaciones</a></div>
+    <div class="wrap footer-shell">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <span class="brand-mark"><Image src={logo} height={112} format="webp" alt="" loading="lazy" /></span>
+          <div><strong>Escuela Profesional de Física</strong><p>Universidad Nacional de Trujillo</p></div>
+        </div>
+        <div class="footer-links">
+          <h2>Encuéntranos</h2>
+          <a href={facultyContact}>facfym@unitru.edu.pe</a>
+          <a href={campus}>Mapa de Ciudad Universitaria</a>
+        </div>
+        <div class="footer-links">
+          <h2>Atención institucional</h2>
+          <a href={transparency}>Transparencia y acceso a la información</a>
+          <a href={complaints}>Libro de Reclamaciones</a>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>Facultad de Ciencias Físicas y Matemáticas · Trujillo, Perú</span><a href="#contenido">Volver al inicio de la página</a></div>
     </div>
   </footer>
   <script>

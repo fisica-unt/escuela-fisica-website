@@ -40,3 +40,10 @@ Los enlaces y el contenido reutilizado se mantienen en `src/content.ts`.
 - Los artículos seleccionados están en `src/content.ts` con enlaces a la revista o al DOI y los identificadores del profesorado correspondiente. Los textos cortos de las tarjetas resumen el tema de cada artículo.
 - El [currículo de Física de 2018](https://cefunt.lat/docs/curriculo/curriculo-fisica-2018.pdf) respalda la historia, la misión, la visión, los perfiles y las cifras del plan publicado. CEFUNT facilita también horarios, sílabos y guías de tesis.
 - La página de autoridades y comités indica el canal de consulta cuando falta una designación vigente confirmada.
+
+## Plan de estudios, trámites y ubicación
+
+- El contenido en `src/editorial.ts` sintetiza el currículo de Física 2018. Los cursos y los horarios de referencia 2026-II en `src/curriculum-data.json` se basan en el consolidado de CEFUNT.
+- Los formularios y manuales originales entregados para la web están en `public/documentos/`. El archivo de tasas cita el TUPA de 2013. Los montos se presentan como referencia histórica.
+- El plano de Ciudad Universitaria se adaptó del [mapa de la UNT](https://unitru.edu.pe/campus), con datos de [OpenStreetMap](https://www.openstreetmap.org/copyright).
+- La fotografía de la entrega de equipos procede de la [nota de la UNT de 2022](https://unitru.edu.pe/noticia_item?IDNoticia=1176). La fotografía de estudiantes en el laboratorio y el organigrama fueron adjuntados para la web.
