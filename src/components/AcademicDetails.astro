@@ -1,0 +1,61 @@
+---
+import data from '../curriculum-data.json';
+import { Image } from 'astro:assets';
+import studentPhoto from '../assets/practica-laboratorio.png';
+import equipmentPhoto from '../assets/equipamiento-laboratorio.jpg';
+interface Props { kind: 'curriculo' | 'horario' | 'laboratorios' }
+const { kind } = Astro.props;
+const schedule = Map.groupBy(data.schedule, (item) => item.cycle);
+---
+{kind === 'curriculo' && <>
+  <div class="plan-facts" aria-label="Datos del currículo 2018">
+    <div><strong>10</strong><span>semestres</span></div>
+    <div><strong>222</strong><span>créditos mínimos</span></div>
+    <div><strong>10</strong><span>créditos de prácticas</span></div>
+  </div>
+  <div class="expand-list">
+    {data.cycles.map(({ cycle, courses }, index) => (
+      <details open={index === 0}>
+        <summary><strong>Ciclo {cycle}</strong><span>{courses.reduce((total, course) => total + course.credits, 0)} créditos</span></summary>
+        <div class="table-scroll" tabindex="0" role="region" aria-label={`Cursos del ciclo ${cycle}`}>
+          <table>
+            <thead><tr><th scope="col">Asignatura</th><th scope="col">Créditos</th><th scope="col">Teoría</th><th scope="col">Práctica</th><th scope="col">Requisitos</th></tr></thead>
+            <tbody>{courses.map((course) => (
+              <tr><th scope="row">{course.name}<small>{course.code} · {course.type}</small></th>
+                <td>{course.credits}</td><td>{course.theoryHours ?? '—'}</td><td>{course.practiceHours ?? '—'}</td>
+                <td>{course.prerequisites.join(', ') || '—'}</td>
+              </tr>
+            ))}</tbody>
+          </table>
+        </div>
+      </details>
+    ))}
+  </div>
+  <p class="data-note">Horas semanales. Los requisitos se muestran con el código de la asignatura.</p>
+</>}
+{kind === 'horario' && <>
+  <p class="data-note">Semestre 2026-II, según el consolidado de CEFUNT. Los turnos y aulas pueden actualizarse durante el semestre.</p>
+  <div class="expand-list">{Array.from(schedule, ([cycle, rows]) => (
+    <details>
+      <summary><strong>Ciclo {cycle}</strong><span>{rows.length} turnos</span></summary>
+      <div class="table-scroll" tabindex="0" role="region" aria-label={`Horario del ciclo ${cycle}`}>
+        <table>
+          <thead><tr><th scope="col">Curso</th><th scope="col">Docente</th><th scope="col">Día</th><th scope="col">Hora</th><th scope="col">Aula</th></tr></thead>
+          <tbody>{rows.map((row) => (
+            <tr><th scope="row">{row.course}</th><td>{row.teacher}</td><td>{row.day}</td><td>{row.time}</td><td>{row.room}</td></tr>
+          ))}</tbody>
+        </table>
+      </div>
+    </details>
+  ))}</div>
+</>}
+{kind === 'laboratorios' && <div class="lab-gallery">
+  <figure>
+    <Image src={studentPhoto} widths={[480, 720, 1000]} sizes="(max-width: 760px) 91vw, 38vw" format="webp" alt="Estudiantes observan un montaje experimental alrededor de una mesa de laboratorio" loading="lazy" />
+    <figcaption>Estudiantes durante una demostración experimental.</figcaption>
+  </figure>
+  <figure>
+    <Image src={equipmentPhoto} widths={[480, 720, 1000]} sizes="(max-width: 760px) 91vw, 38vw" format="webp" alt="Presentación del nuevo equipamiento de Física General por la Universidad Nacional de Trujillo" loading="lazy" />
+    <figcaption>Entrega de equipamiento para Física General, 2022. <a href="https://unitru.edu.pe/noticia_item?IDNoticia=1176">Foto de la UNT</a></figcaption>
+  </figure>
+</div>}

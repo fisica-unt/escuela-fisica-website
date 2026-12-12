@@ -1,0 +1,56 @@
+---
+interface Props { kind: 'tasas' | 'fut' | 'documentos-uraa' }
+const { kind } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const docs = `${base}/documentos/`;
+const fees = [
+  ['Carné de biblioteca', '6.00'], ['Carné de estudiante', '16.50'], ['Carné de estudiante ingresante (F)', '33.00'],
+  ['Crédito de nivelación', '25.00'], ['Crédito de curso de repetición', '11.00'], ['Cuarta matrícula de nivelación', '33.00'],
+  ['Cuota de sustentación', '120.00'], ['Cuota de facultad para ingresante', '150.00'], ['Curso de repetición', '72.50'],
+  ['Curso en segunda matrícula', '48.50'], ['Curso en tercera matrícula', '97.00'], ['Curso en cuarta matrícula', '145.00'],
+  ['Curso con matrícula especial', '12.00'], ['Examen de aplazado', '—'], ['Examen de rezagado', '—'], ['Examen de suficiencia', '90.00'],
+  ['Ficha social de ingresante', '6.00'], ['Matrícula extemporánea de ingresante', '71.50'], ['Matrícula regular de ingresante', '47.30'],
+  ['Primera cuota de ingresante', '150.00'], ['Servicio médico de ingresante', '16.50'], ['Matrícula exonerada', '—'],
+  ['Matrícula extemporánea', '25.00'], ['Matrícula extemporánea de segunda profesión', '50.00'], ['Matrícula regular', '47.30'],
+  ['Matrícula regular de segunda profesión', '250.00'], ['Matrícula regular de internado', '94.60'], ['Orientación y consejería (SISTOC)', '1.80'],
+  ['Orientación y consejería de internado', '3.60'], ['Permanencia extra por semestre', '100.00'], ['Primera cuota de sustentación', '120.00'],
+  ['Segunda matrícula de nivelación', '11.00'], ['Servicio de internet', '—'], ['Servicio médico y ficha social', '22.50'],
+  ['Tercera matrícula de nivelación', '22.00'], ['Constancias académicas', '15.00'], ['Certificado de estudios por cada año', '15.00'],
+];
+const guides = [
+  { title: 'Carné universitario', file: 'manual-carne-universitario.pdf', text: 'Selecciona solicitud regular, renovación o duplicado. Para duplicados por pérdida, el manual pide adjuntar la denuncia policial.' },
+  { title: 'Certificado de estudios', file: 'manual-certificado-estudios.pdf', text: 'Selecciona certificado de estudios y la unidad que corresponde. El manual pide cargar la firma en JPG, el comprobante en PDF y los requisitos que se indiquen.' },
+  { title: 'Carpeta de grado o título', file: 'manual-carpeta-grado-titulo.pdf', text: 'Elige Elaboración de carpeta, tu unidad y el tipo de trámite. Adjunta la firma en JPG, el comprobante en PDF y los documentos requeridos.' },
+];
+---
+{kind === 'tasas' && <>
+  <p class="data-note">El archivo adjunto cita el TUPA de 2013. Estos importes son de referencia documental. Confirma el monto vigente antes de pagar. Un guion indica que el PDF no consigna un monto.</p>
+  <details class="document-expand">
+    <summary>Consultar los 37 conceptos</summary>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Tasas educativas del documento de referencia">
+      <table>
+        <thead><tr><th scope="col">Concepto</th><th scope="col">Monto (S/)</th></tr></thead>
+        <tbody>{fees.map(([name, price]) => <tr><th scope="row">{name}</th><td>{price}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </details>
+  <a class="button primary document-action" href={`${docs}tasas-educativas.pdf`} download>Descargar tabla original (PDF)</a>
+</>}
+{kind === 'fut' && <>
+  <ol class="entry-details">
+    <li>Completa tus datos de contacto, Facultad, Escuela y número de matrícula, según corresponda.</li>
+    <li>Indica qué solicitas, enumera los documentos que adjuntas e identifica el procedimiento del TUPA.</li>
+    <li>Fecha y firma la solicitud. Conserva la constancia o el desglosable de recepción.</li>
+  </ol>
+  <a class="button primary document-action" href={`${docs}formato-unico-de-tramite.pdf`} download>Descargar formato F-001 (PDF)</a>
+</>}
+{kind === 'documentos-uraa' && <>
+  <ol class="entry-details">
+    <li>Regístrate en el portal de trámites de la URAA y confirma tu correo electrónico.</li>
+    <li>Inicia sesión y registra el trámite indicando la unidad y el tipo de solicitud.</li>
+    <li>Carga los documentos que solicite el formulario. Guarda la confirmación y revisa el estado del expediente en el portal.</li>
+  </ol>
+  <div class="document-cards">{guides.map(({title, file, text}) => (
+    <div><h3>{title}</h3><p>{text}</p><a class="text-link" href={`${docs}${file}`} download>Descargar manual (PDF)</a></div>
+  ))}</div>
+</>}
