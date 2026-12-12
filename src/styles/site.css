@@ -33,7 +33,8 @@ a:hover { text-decoration-thickness: 2px; }
 .brand { display: flex; gap: .8rem; align-items: center; font-family: var(--display); font-size: clamp(1rem, 2.1vw, 1.44rem); font-weight: 700; line-height: 1.1; }
 .brand-mark { display: grid; place-items: center; flex: 0 0 3.25rem; height: 3.65rem; padding: .28rem; border-radius: .45rem; background: var(--red); }
 .brand-mark img { display: block; width: auto; height: 3rem; max-width: 100%; object-fit: contain; }
-.site-header .brand-mark { background: transparent; }
+.site-header .brand-mark { flex: 0 0 auto; height: auto; padding: 0; background: transparent; }
+.site-header .brand-mark img { height: clamp(3.9rem, 6.7vw, 5rem); }
 .brand small { display: block; color: #fff5f6; font: 500 .875rem/1.35 'Inter Variable', sans-serif; margin-top: .27rem; }
 .button { display: inline-flex; justify-content: center; align-items: center; min-height: 3rem; padding: .62rem 1.2rem; width: fit-content; font-weight: 700; border-radius: .45rem; transition: background-color .2s, color .2s, translate .2s; }
 .button:hover { translate: 0 -2px; }
