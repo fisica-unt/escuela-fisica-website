@@ -8,7 +8,7 @@ import { details } from '../editorial';
 import { physicsGraduates, graduateSources, physicsRepository, thesisExamples } from '../indicators';
 import { Image } from 'astro:assets';
 import communityPhoto from '../assets/comunidad-fisica.png';
-import { sections, publications, facultySource, curriculum, curriculumMap } from '../content';
+import { sections, publications, facultySource, curriculum } from '../content';
 import faculty from '../faculty.json';
 
 export const getStaticPaths = (() => sections.map((section) => ({
@@ -49,14 +49,6 @@ const diagrams: Record<string, string> = {
     </div>
   </div>
   <div class="wrap section directory">
-    <nav class="section-nav" aria-label={`Contenido de ${section.title}`}>
-      {section.groups.map((group) => (
-        <div>
-          <strong>{group.title}</strong>
-          {group.entries.map((entry) => <a target={entry.id === 'malla' ? '_blank' : undefined} rel={entry.id === 'malla' ? 'noopener' : undefined} href={entry.id === 'malla' ? curriculumMap : `#${entry.id}`}>{entry.title}</a>)}
-        </div>
-      ))}
-    </nav>
     <div class="directory-body">
       {section.id === 'comunidad' && (
         <figure class="community-photo directory-photo">
