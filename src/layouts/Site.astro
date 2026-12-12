@@ -5,7 +5,7 @@ import '../styles/site.css';
 import { Image, getImage } from 'astro:assets';
 import logo from '../assets/logo-fisica.png';
 import awardPhoto from '../assets/equipo-quanta.jpg';
-import { sections, transparency, complaints, admission, curriculumMap, facultyContact, campus } from '../content';
+import { sections, transparency, complaints, admission, facultyContact, campus } from '../content';
 interface Props { title: string; description: string; active?: string }
 const { title, description, active } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -50,18 +50,7 @@ const photo = new URL(socialImage.src, canonical);
     <nav class="main-nav" aria-label="Navegación principal">
       <div class="wrap nav-inner">
         {sections.map((section) => (
-          <details class="nav-group">
-            <summary class:list={[{ current: active === section.id }]}>{section.title}</summary>
-            <div class="nav-panel">
-              <a class="overview" href={`${base}/${section.id}/`}>{`Ver ${section.title.toLocaleLowerCase('es')}`}</a>
-              {section.groups.map((group) => (
-                <div class="nav-links">
-                  <strong>{group.title}</strong>
-                  {group.entries.map((entry) => <a href={entry.id === 'malla' ? curriculumMap : `${base}/${section.id}/#${entry.id}`}>{entry.title}</a>)}
-                </div>
-              ))}
-            </div>
-          </details>
+          <a href={`${base}/${section.id}/`} aria-current={active === section.id ? 'page' : undefined}>{section.title}</a>
         ))}
         <a href={`${base}/academico/#horario`}>Horarios</a>
       </div>
@@ -90,24 +79,6 @@ const photo = new URL(socialImage.src, canonical);
     </div>
   </footer>
   <script>
-    const navigation = document.querySelector('.main-nav');
-    const menus = Array.from(document.querySelectorAll<HTMLDetailsElement>('.nav-group'));
-    for (const menu of menus) {
-      menu.addEventListener('toggle', () => {
-        if (menu.open) menus.filter((other) => other !== menu).forEach((other) => { other.open = false; });
-      });
-      menu.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && menu.open) {
-          menu.open = false;
-          menu.querySelector('summary')?.focus();
-        }
-      });
-    }
-    document.addEventListener('click', (event) => {
-      if (event.target instanceof Element && (!navigation?.contains(event.target) || event.target.closest('.nav-panel a'))) {
-        menus.forEach((menu) => { menu.open = false; });
-      }
-    });
     if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
       const observer = new IntersectionObserver((entries) => {
         for (const entry of entries) {
