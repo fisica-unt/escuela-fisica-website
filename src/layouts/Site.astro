@@ -37,12 +37,12 @@ const photo = new URL(socialImage.src, canonical);
   <div class="utility">
     <div class="wrap utility-inner">
       <a target="_blank" rel="noopener" href="https://unitru.edu.pe/">Universidad Nacional de Trujillo</a>
-      <div><a target="_blank" rel="noopener" href="https://suv.unitru.edu.pe/">SUV</a><a target="_blank" rel="noopener" href="https://aulavirtual2.unitru.edu.pe/">Aula virtual</a><a target="_blank" rel="noopener" href={`${base}/#contacto`}>Contacto</a></div>
+      <div><a target="_blank" rel="noopener" href="https://suv.unitru.edu.pe/">SUV</a><a target="_blank" rel="noopener" href="https://aulavirtual2.unitru.edu.pe/">Aula virtual</a><a href={`${base}/#contacto`}>Contacto</a></div>
     </div>
   </div>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a target="_blank" rel="noopener" href={`${base}/`} class="brand">
+      <a href={`${base}/`} class="brand">
         <span class="brand-mark"><Image src={logo} height={112} format="webp" alt="" /></span>
         <span>Escuela Profesional de Física<small>Facultad de Ciencias Físicas y Matemáticas</small></span>
       </a>
@@ -51,9 +51,8 @@ const photo = new URL(socialImage.src, canonical);
     <nav class="main-nav" aria-label="Navegación principal">
       <div class="wrap nav-inner">
         {sections.map((section) => (
-          <a target="_blank" rel="noopener" href={`${base}/${section.id}/`} aria-current={active === section.id ? 'page' : undefined}>{section.title}</a>
+          <a href={`${base}/${section.id}/`} aria-current={active === section.id ? 'page' : undefined}>{section.title}</a>
         ))}
-        <a target="_blank" rel="noopener" href={`${base}/servicios/#horario-atencion`}>Horarios</a>
       </div>
     </nav>
   </header>
@@ -78,7 +77,7 @@ const photo = new URL(socialImage.src, canonical);
         </div>
       </div>
       <div class="footer-bottom"><p>© {new Date().getUTCFullYear()} Escuela Profesional de Física · Universidad Nacional de Trujillo. Todos los derechos reservados.</p>
-        <a target="_blank" rel="noopener" href="#contenido">Volver al inicio de la página</a></div>
+        <a href="#contenido">Volver al inicio de la página</a></div>
     </div>
   </footer>
   <script>

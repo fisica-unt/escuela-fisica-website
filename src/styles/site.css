@@ -287,7 +287,7 @@ footer { background: var(--ink); color: white; border-top: 5px solid var(--red);
 .nav-inner > a:hover, .nav-inner > [aria-current='page'] { color: var(--red); text-decoration: underline; }
 
 
-a[href]::after {
+a[target="_blank"]:not([aria-haspopup="dialog"])::after {
   content: '↗' / '';
   display: inline-block;
   margin-inline-start: .34em;
@@ -296,12 +296,10 @@ a[href]::after {
   font-weight: 700;
   text-decoration: none;
 }
-a[download]::after, a.publication-pdf::after { content: '↓' / ''; }
-a.button::after { margin-inline-start: .55em; }
-.facts a, .shortcut-grid a, .article-list .paper-title { position: relative; padding-inline-end: 2rem; }
-.facts a::after, .shortcut-grid a::after, .article-list .paper-title::after { position: absolute; inset: .1rem .2rem auto auto; }
-.facts a::after, .shortcut-grid a::after { inset: 1rem .8rem auto auto; }
-.facts a::after { color: var(--gold); }
+a[target="_blank"][download]::after, a[target="_blank"].publication-pdf::after { content: '↓' / ''; }
+a.button[target="_blank"]::after { margin-inline-start: .55em; }
+.article-list .paper-title[target="_blank"] { position: relative; padding-inline-end: 2rem; }
+.article-list .paper-title[target="_blank"]::after { position: absolute; inset: .1rem .2rem auto auto; }
 .article-list .publication-pdf {
   display: inline-flex;
   margin-top: .65rem;
