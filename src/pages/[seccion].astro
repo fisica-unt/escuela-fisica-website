@@ -17,7 +17,6 @@ export const getStaticPaths = (() => sections.map((section) => ({
 }))) satisfies GetStaticPaths;
 
 const { section } = Astro.props;
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const facultyWithPapers = faculty.map((person) => ({
   ...person,
   papers: publications.filter((paper) => paper.faculty.includes(person.id)),
@@ -44,7 +43,7 @@ const diagrams: Record<string, string> = {
 <Site title={`${section.title} | Física UNT`} description={section.description} active={section.id}>
   <div class="page-banner">
     <div class="wrap">
-      <a href={`${base}/`}>Inicio</a>
+
       <h1>{section.title}</h1>
       <p>{section.description}</p>
     </div>

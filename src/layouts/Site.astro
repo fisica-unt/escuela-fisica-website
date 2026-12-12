@@ -10,7 +10,6 @@ import { sections, transparency, complaints, facultyContact, campus } from '../c
 interface Props { title: string; description: string; active?: string }
 const { title, description, active } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const favicon = await getImage({ src: logo, height: 64, format: 'png' });
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const socialImage = await getImage({ src: awardPhoto, width: 1200, format: 'webp' });
 const photo = new URL(socialImage.src, canonical);
@@ -20,7 +19,7 @@ const photo = new URL(socialImage.src, canonical);
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#bd0026" />
+  <meta name="theme-color" content={active ? "#141416" : "#bd0026"} />
   <meta name="description" content={description} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
@@ -29,7 +28,7 @@ const photo = new URL(socialImage.src, canonical);
   <meta property="og:url" content={canonical.href} />
   <meta property="og:image" content={photo.href} />
   <link rel="canonical" href={canonical.href} />
-  <link rel="icon" href={favicon.src} type="image/png" />
+  <link rel="icon" href={logo.src} type="image/png" />
   <title>{title}</title>
 </head>
 <body>
@@ -40,9 +39,9 @@ const photo = new URL(socialImage.src, canonical);
       <div><a target="_blank" rel="noopener" href="https://suv.unitru.edu.pe/">SUV</a><a target="_blank" rel="noopener" href="https://aulavirtual2.unitru.edu.pe/">Aula virtual</a><a href={`${base}/#contacto`}>Contacto</a></div>
     </div>
   </div>
-  <header class="site-header">
+  <header class:list={["site-header", { "site-header-home": !active }]}>
     <div class="wrap header-inner">
-      <a href={`${base}/`} class="brand">
+      <a href={`${base}/`} class="brand" aria-label="Escuela Profesional de Física · Inicio">
         <span class="brand-mark"><Image src={logo} height={112} format="webp" alt="" /></span>
         <span>Escuela Profesional de Física<small>Facultad de Ciencias Físicas y Matemáticas</small></span>
       </a>

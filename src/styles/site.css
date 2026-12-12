@@ -27,7 +27,8 @@ a:hover { text-decoration-thickness: 2px; }
 .utility-inner { justify-content: space-between; padding-block: .22rem; }
 .utility a, .brand, .button { text-decoration: none; }
 .utility a:hover { text-decoration: underline; }
-.site-header { background: var(--hero-red); color: white; }
+.site-header { background: var(--ink); color: white; }
+.site-header-home { background: var(--hero-red); }
 .header-inner { display: flex; justify-content: space-between; align-items: center; gap: .65rem clamp(1rem, 3vw, 3.2rem); padding-block: .65rem; }
 .brand { display: flex; gap: .8rem; align-items: center; font-family: var(--display); font-size: clamp(1rem, 2.1vw, 1.44rem); font-weight: 700; line-height: 1.1; }
 .brand-mark { display: grid; place-items: center; flex: 0 0 3.25rem; height: 3.65rem; padding: .28rem; border-radius: .45rem; background: var(--red); }
@@ -117,7 +118,6 @@ footer { background: var(--ink); color: white; border-top: 5px solid var(--red);
 .page-banner { background: var(--red); color: white; padding-block: clamp(2.5rem, 6vw, 5.5rem); overflow: hidden; isolation: isolate; }
 .page-banner .wrap { position: relative; }
 .page-banner .wrap::after { content: ''; position: absolute; z-index: -1; top: 52%; right: 1rem; width: min(36vw, 27rem); aspect-ratio: 1.55; border: 1px solid var(--gold); border-radius: 50%; rotate: -24deg; translate: 0 -50%; }
-.page-banner a { color: white; }
 .page-banner h1 { font-size: clamp(3rem, 8.5vw, 7rem); margin: .35rem 0 .75rem; overflow-wrap: anywhere; }
 .page-banner p { font-size: 1.15rem; max-width: 40ch; }
 .directory { display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(0, 3.2fr); gap: clamp(1.5rem, 6vw, 6rem); align-items: start; }
