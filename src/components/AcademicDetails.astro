@@ -17,13 +17,19 @@ const schedule = Map.groupBy(data.schedule, (item) => item.cycle);
     {data.cycles.map(({ cycle, courses }, index) => (
       <details open={index === 0}>
         <summary><strong>Ciclo {cycle}</strong><span>{courses.reduce((total, course) => total + course.credits, 0)} créditos</span></summary>
-        <div class="table-scroll" tabindex="0" role="region" aria-label={`Cursos del ciclo ${cycle}`}>
-          <table>
-            <thead><tr><th scope="col">Asignatura</th><th scope="col">Créditos</th><th scope="col">Teoría</th><th scope="col">Práctica</th><th scope="col">Requisitos</th></tr></thead>
-            <tbody>{courses.map((course) => (
-              <tr><th scope="row">{course.name}<small>{course.code} · {course.type}</small></th>
-                <td>{course.credits}</td><td>{course.theoryHours ?? '—'}</td><td>{course.practiceHours ?? '—'}</td>
-                <td>{course.prerequisites.join(', ') || '—'}</td>
+        <div class="cycle-table">
+          <table role="table" aria-label={`Cursos del ciclo ${cycle}`}>
+            <thead role="rowgroup" class="cycle-head"><tr role="row"><th scope="col">Asignatura</th><th scope="col">Créditos</th><th scope="col">Teoría</th><th scope="col">Práctica</th><th scope="col">Requisitos</th></tr></thead>
+            <tbody role="rowgroup">{courses.map((course) => (
+              <tr role="row"><th scope="row" role="rowheader">{course.name}<small>{course.code} · {course.type}</small></th>
+                {[
+                  ['Créditos', course.credits],
+                  ['Teoría', course.theoryHours ?? '—'],
+                  ['Práctica', course.practiceHours ?? '—'],
+                  ['Requisitos', course.prerequisites.join(', ') || '—'],
+                ].map(([label, value]) => (
+                  <td role="cell"><span class="cycle-label" aria-hidden="true">{label}</span>{value}</td>
+                ))}
               </tr>
             ))}</tbody>
           </table>

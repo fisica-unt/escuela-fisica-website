@@ -340,3 +340,19 @@ a.button[target="_blank"]::after { margin-inline-start: .55em; }
   .plan-facts > div { padding-inline: .45rem; }
   .plan-facts span { font-size: .78rem; }
 }
+
+.cycle-table { container-type: inline-size; }
+.cycle-table table { width: 100%; border-collapse: collapse; text-align: left; font-size: .875rem; }
+.cycle-table th, .cycle-table td { padding: .55rem .65rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.cycle-table thead { background: #f9f6ee; }
+.cycle-table small { display: block; color: var(--muted); font-weight: 450; }
+.cycle-label { display: none; }
+@container (max-width: 35rem) {
+  .cycle-table table, .cycle-table tbody { display: block; }
+  .cycle-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .cycle-table tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem .4rem; padding: .75rem; border-bottom: 1px solid var(--line); }
+  .cycle-table tbody tr:last-child { border-bottom: 0; }
+  .cycle-table tbody th, .cycle-table td { padding: 0; border: 0; }
+  .cycle-table tbody th, .cycle-table td:last-child { grid-column: 1 / -1; }
+  .cycle-label { display: block; color: var(--muted); font-weight: 600; }
+}
