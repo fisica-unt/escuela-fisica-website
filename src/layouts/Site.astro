@@ -28,7 +28,7 @@ const photo = new URL(socialImage.src, canonical);
   <meta property="og:url" content={canonical.href} />
   <meta property="og:image" content={photo.href} />
   <link rel="canonical" href={canonical.href} />
-  <link rel="icon" href={logo.src} type="image/png" />
+  <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" sizes="any" />
   <title>{title}</title>
 </head>
 <body>
