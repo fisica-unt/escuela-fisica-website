@@ -1,0 +1,104 @@
+---
+import '@fontsource-variable/manrope';
+import '../styles/site.css';
+import { sections, transparency, complaints, admission, facultyContact, campus } from '../content';
+interface Props { title: string; description: string; active?: string }
+const { title, description, active } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const photo = new URL(`${base}/media/optica.webp`, canonical);
+---
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#791a2a" />
+  <meta name="description" content={description} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_PE" />
+  <meta property="og:url" content={canonical.href} />
+  <meta property="og:image" content={photo.href} />
+  <link rel="canonical" href={canonical.href} />
+  <link rel="icon" href={`${base}/mark.svg`} />
+  <title>{title}</title>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <div class="utility">
+    <div class="wrap utility-inner">
+      <a href="https://unitru.edu.pe/">Universidad Nacional de Trujillo</a>
+      <div><a href="https://suv.unitru.edu.pe/">SUV</a><a href="https://aulavirtual2.unitru.edu.pe/">Aula virtual</a><a href={`${base}/#contacto`}>Contacto</a></div>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href={`${base}/`} class="brand">
+        <img src={`${base}/mark.svg`} width="48" height="48" alt="" />
+        <span>Escuela Profesional de Física<small>Facultad de Ciencias Físicas y Matemáticas</small></span>
+      </a>
+      <a href={admission} class="button primary">Admisión UNT</a>
+    </div>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <div class="wrap nav-inner">
+        {sections.map((section) => (
+          <details class="nav-group">
+            <summary class:list={[{ current: active === section.id }]}>{section.title}</summary>
+            <div class="nav-panel">
+              <a class="overview" href={`${base}/${section.id}/`}>Ver ${""}{section.title.toLocaleLowerCase('es')}</a>
+              {section.groups.map((group) => (
+                <div class="nav-links">
+                  <strong>{group.title}</strong>
+                  {group.entries.map((entry) => <a href={`${base}/${section.id}/#${entry.id}`}>{entry.title}</a>)}
+                </div>
+              ))}
+            </div>
+          </details>
+        ))}
+        <a href={`${base}/academico/#horario`}>Horarios</a>
+      </div>
+    </nav>
+  </header>
+  <main id="contenido"><slot /></main>
+  <footer>
+    <div class="wrap footer-main">
+      <div><strong>Escuela Profesional de Física</strong><p>Universidad Nacional de Trujillo</p></div>
+      <div><a href={facultyContact}>facfym@unitru.edu.pe</a><a href={campus}>Mapa del campus</a></div>
+      <div><a href={transparency}>Transparencia y acceso a la información</a><a href={complaints}>Libro de Reclamaciones</a></div>
+    </div>
+  </footer>
+  <script>
+    const navigation = document.querySelector('.main-nav');
+    const menus = Array.from(document.querySelectorAll<HTMLDetailsElement>('.nav-group'));
+    for (const menu of menus) {
+      menu.addEventListener('toggle', () => {
+        if (menu.open) menus.filter((other) => other !== menu).forEach((other) => { other.open = false; });
+      });
+      menu.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && menu.open) {
+          menu.open = false;
+          menu.querySelector('summary')?.focus();
+        }
+      });
+    }
+    document.addEventListener('click', (event) => {
+      if (event.target instanceof Element && (!navigation?.contains(event.target) || event.target.closest('.nav-panel a'))) {
+        menus.forEach((menu) => { menu.open = false; });
+      }
+    });
+    if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            observer.unobserve(entry.target);
+          }
+        }
+      }, { threshold: 0.12 });
+      document.querySelectorAll('[data-reveal]').forEach((element) => observer.observe(element));
+    }
+  </script>
+</body>
+</html>

@@ -33,3 +33,10 @@ La URL prevista es https://fisica-unt.github.io/escuela-fisica-website/. Si se c
 - [Prism & Orb, Michael Dziedzic](https://unsplash.com/photos/glass-sphere-and-prism-with-light-gEN5Btvf2Eg) · fotografía ilustrativa de óptica bajo la licencia de Unsplash.
 
 Los enlaces y el contenido reutilizado se mantienen en `src/content.ts`.
+
+## Directorio y publicaciones
+
+- El directorio de referencia proviene de [CEFUNT](https://cefunt.lat/carrera/#investigacion) y se guarda en `src/faculty.json`. Los perfiles muestran las áreas y los identificadores ORCID disponibles en la fuente.
+- Los artículos seleccionados están en `src/content.ts` con enlaces a la revista o al DOI y los identificadores del profesorado correspondiente. Los textos cortos de las tarjetas resumen el tema de cada artículo.
+- El [currículo de Física de 2018](https://cefunt.lat/docs/curriculo/curriculo-fisica-2018.pdf) respalda la historia, la misión, la visión, los perfiles y las cifras del plan publicado. CEFUNT facilita también horarios, sílabos y guías de tesis.
+- La página de autoridades y comités indica el canal de consulta cuando falta una designación vigente confirmada.
