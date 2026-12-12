@@ -30,7 +30,7 @@ La URL prevista es https://fisica-unt.github.io/escuela-fisica-website/. Si se c
 - [Estadística](https://estadistica.unitru.edu.pe/) · accesos al plan de estudios y a admisión desde la portada.
 - [Informática](https://inf.unitru.edu.pe/) · presentación breve de áreas de formación con bloques que se pueden recorrer por separado.
 - [Guía de admisión 2026-I, p. 86](https://www.admisionunt.info/docs/GUIA2026--I.pdf#page=86) · descripción de Física. Para requisitos, vacantes y fechas actuales se enlaza al portal de Admisión.
-- [Prism & Orb, Michael Dziedzic](https://unsplash.com/photos/glass-sphere-and-prism-with-light-gEN5Btvf2Eg) · fotografía ilustrativa de óptica bajo la licencia de Unsplash.
+- Fotografías del laboratorio y del equipo premiado aportadas para este sitio. La [nota de la UNT](https://unitru.edu.pe/noticia_item?IDNoticia=1912) documenta el primer puesto.
 
 Los enlaces y el contenido reutilizado se mantienen en `src/content.ts`.
 

@@ -4,13 +4,15 @@ import '@fontsource-variable/space-grotesk';
 import '../styles/site.css';
 import { Image, getImage } from 'astro:assets';
 import logo from '../assets/logo-fisica.png';
+import awardPhoto from '../assets/equipo-quanta.jpg';
 import { sections, transparency, complaints, admission, facultyContact, campus } from '../content';
 interface Props { title: string; description: string; active?: string }
 const { title, description, active } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const favicon = await getImage({ src: logo, height: 64, format: 'png' });
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const photo = new URL(`${base}/media/optica.webp`, canonical);
+const socialImage = await getImage({ src: awardPhoto, width: 1200, format: 'webp' });
+const photo = new URL(socialImage.src, canonical);
 ---
 <!doctype html>
 <html lang="es-PE">

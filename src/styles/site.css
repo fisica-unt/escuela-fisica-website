@@ -68,9 +68,10 @@ h1, h2 { line-height: .99; letter-spacing: -.067em; font-weight: 700; }
 .hero-image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .85s ease; }
 @media (hover: hover) { .hero-image:hover img { scale: 1.07; } }
 .hero-image figcaption { position: absolute; bottom: .85rem; left: .85rem; font: 600 .875rem/1.45 var(--display); padding: .35rem .65rem; color: var(--ink); background: var(--gold); border-radius: .25rem; }
-.optic { position: absolute; right: .9rem; top: .9rem; width: min(42%, 14rem); color: var(--gold); }
-.optic path { stroke-dasharray: 540; animation: trace 1.45s ease-out both; }
-@keyframes trace { from { stroke-dashoffset: 540; } }
+.award-image { aspect-ratio: auto; }
+.award-image img { height: auto; object-fit: contain; }
+.award-image figcaption { position: relative; inset: auto; width: fit-content; margin: .6rem; }
+.award-summary { margin-top: 1.1rem; max-width: 37ch; }
 .facts { background: var(--ink); color: white; }
 .facts-inner { display: grid; grid-template-columns: repeat(3, 1fr); }
 .facts a { display: grid; align-content: start; padding: 1.15rem clamp(.75rem, 2.5vw, 2.2rem); text-decoration: none; border-inline-start: 1px solid #48484b; }
@@ -157,7 +158,7 @@ footer { background: var(--ink); color: white; border-top: 5px solid var(--red);
 @media (max-width: 760px) {
   .hero-layout, .contact-layout, .research-layout, .community-layout, .directory { grid-template-columns: 1fr; }
   .hero h1 { max-width: 12ch; }
-  .hero-image { aspect-ratio: 1.65; }
+
   .section-nav { position: static; max-height: none; }
   .page-banner .wrap::after { display: none; }
   .shortcut-grid { grid-template-columns: repeat(2, 1fr); }
