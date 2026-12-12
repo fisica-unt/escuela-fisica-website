@@ -1,0 +1,151 @@
+---
+import '@fontsource-variable/manrope';
+import '../styles/site.css';
+import { links, topics, resources } from '../content';
+
+const title = 'Escuela Profesional de Física | Universidad Nacional de Trujillo';
+const description = 'Conoce la carrera de Física de la Universidad Nacional de Trujillo, sus áreas de formación y los recursos de admisión e investigación.';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const canonical = new URL(`${base}/`, Astro.site);
+const photo = `${base}/media/optica.webp`;
+const navigation = [
+  { href: '#escuela', label: 'Escuela' },
+  { href: '#formacion', label: 'Formación' },
+  { href: '#recursos', label: 'Recursos' },
+  { href: '#contacto', label: 'Contacto' },
+];
+---
+<!doctype html>
+<html lang="es-PE">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#9c2034" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={new URL(photo, canonical).href} />
+    <meta property="og:image:alt" content="Prisma y esfera de vidrio en un experimento de óptica" />
+    <link rel="canonical" href={canonical.href} />
+    <link rel="icon" href={`${base}/mark.svg`} type="image/svg+xml" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <div class="utility">
+      <div class="wrap utility-inner">
+        <a href={links.university}>Universidad Nacional de Trujillo</a>
+        <div><a href={links.virtual}>Aula virtual</a><a href={links.library}>Biblioteca</a></div>
+      </div>
+    </div>
+    <header>
+      <div class="wrap header-inner">
+        <a href={`${base}/`} class="brand">
+          <img src={`${base}/mark.svg`} width="46" height="46" alt="" />
+          <span>Física UNT<small>Escuela Profesional</small></span>
+        </a>
+        <nav aria-label="Navegación principal">
+          {navigation.map(({ href, label }) => <a href={href}>{label}</a>)}
+        </nav>
+        <a class="button header-button" href="#admision">Admisión</a>
+      </div>
+    </header>
+    <main id="contenido">
+      <section class="hero" aria-labelledby="titulo">
+        <div class="hero-copy">
+          <p class="tag">Escuela Profesional</p>
+          <h1 id="titulo">Física<span>.</span></h1>
+          <p class="hero-line">Del fenómeno<br /> a la explicación.</p>
+          <p class="hero-desc">Estudia la materia, la energía y sus interacciones en la Universidad Nacional de Trujillo.</p>
+          <a class="button gold" href="#formacion">Explorar la carrera</a>
+        </div>
+        <figure class="hero-image">
+          <img src={photo} srcset={`${base}/media/optica-sm.webp 720w, ${photo} 1440w`} sizes="(max-width: 760px) 100vw, 52vw" width="1440" height="1200" alt="Prisma triangular y esfera de vidrio iluminados con luz roja" fetchpriority="high" />
+          <div class="reticle" aria-hidden="true"><i></i><i></i><i></i></div>
+          <figcaption>Óptica · Refracción de la luz</figcaption>
+        </figure>
+      </section>
+      <div class="faculty-strip"><div class="wrap"><a href={links.faculty}>Facultad de Ciencias Físicas y Matemáticas</a></div></div>
+
+      <section id="escuela" class="wrap section intro">
+        <p class="tag">La Escuela</p>
+        <div data-reveal>
+          <h2>Una forma de interrogar la naturaleza.</h2>
+          <p>La Escuela Profesional de Física forma parte de la Facultad de Ciencias Físicas y Matemáticas de la UNT. Su formación integra física teórica y aplicada, con herramientas para investigar fenómenos y abordar problemas científicos.</p>
+        </div>
+      </section>
+
+      <section id="formacion" class="formation">
+        <div class="wrap section">
+          <p class="tag">Formación</p>
+          <h2>¿Qué se estudia en Física?</h2>
+          <div class="topic-grid">
+            {topics.map(({ name, description, icon }) => (
+              <article data-reveal>
+                <svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  {icon === 'wave' && <path d="M2 24h44M24 2v44M2 24c8-30 14-30 22 0s14 30 22 0" />}
+                  {icon === 'grid' && <path d="M6 6h36v36H6zM6 18h36M6 30h36M18 6v36M30 6v36M6 42 42 6" />}
+                  {icon === 'orbit' && <g><ellipse cx="24" cy="24" rx="21" ry="10" transform="rotate(45 24 24)" /><ellipse cx="24" cy="24" rx="21" ry="10" transform="rotate(-45 24 24)" /><circle cx="24" cy="24" r="2" fill="currentColor" /></g>}
+                </svg>
+                <h3>{name}</h3>
+                <p>{description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="recursos" class="wrap section resources">
+        <div><p class="tag">Recursos</p><h2>Información académica</h2></div>
+        <ul>
+          {resources.map(({ title, description, href }) => (
+            <li data-reveal><a href={href}><strong>{title}</strong><span>{description}</span></a></li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="admision" class="admission">
+        <div class="wrap section">
+          <div data-reveal>
+            <p class="tag">Admisión</p>
+            <h2>Estudia Física en la UNT.</h2>
+            <p>Consulta las modalidades de ingreso, el cronograma y los requisitos de postulación en el portal de Admisión.</p>
+            <a class="button gold" href={links.admission}>Ir al portal de Admisión</a>
+          </div>
+          <div class="orbital" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+      </section>
+    </main>
+    <footer id="contacto">
+      <div class="wrap footer-inner">
+        <div>
+          <p class="tag">Contacto</p>
+          <h2>Escuela Profesional de Física</h2>
+          <p>Universidad Nacional de Trujillo</p>
+        </div>
+        <address>
+          <a href={links.faculty}>Facultad de Ciencias Físicas y Matemáticas</a>
+          <a href={links.contact}>facfym@unitru.edu.pe</a>
+          <a href={links.campus}>Ciudad Universitaria · Av. Juan Pablo II s/n, Trujillo</a>
+        </address>
+      </div>
+    </footer>
+    <script>
+      const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+      if (motion.matches && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('revealed');
+              observer.unobserve(entry.target);
+            }
+          }
+        }, { threshold: 0.15 });
+        document.querySelectorAll('[data-reveal]').forEach((element) => observer.observe(element));
+      }
+    </script>
+  </body>
+</html>
