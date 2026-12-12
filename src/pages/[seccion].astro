@@ -75,7 +75,7 @@ const diagrams: Record<string, string> = {
               {entry.id === 'historia' && <div class="history-copy">{details.historia.map((paragraph) => <p>{paragraph}</p>)}</div>}
               {entry.id !== 'historia' && details[entry.id] && <ul class="entry-details">{details[entry.id].map((point) => <li>{point}</li>)}</ul>}
               {(entry.id === 'curriculo' || entry.id === 'horario' || entry.id === 'laboratorios') && <AcademicDetails kind={entry.id} />}
-              {entry.id === 'organigrama' && <figure class="org-chart"><Image src={orgChart} widths={[600, 1057]} sizes="(max-width: 760px) 90vw, 70vw" format="webp" alt="Organigrama de la Facultad. El Consejo de Facultad precede al Decanato. El Decanato reúne la Secretaría Académica, Secretaría de Facultad, Biblioteca, departamentos y escuelas profesionales." loading="lazy" /></figure>}
+              {entry.id === 'organigrama' && <figure class="org-chart"><Image src={orgChart} widths={[600, 1057, 1448]} sizes="(max-width: 760px) 90vw, 70vw" format="webp" alt="Organigrama de la Facultad. El Consejo de Facultad precede al Decanato. El Decanato reúne la Secretaría Académica, Secretaría de Facultad, Biblioteca, departamentos y escuelas profesionales." loading="lazy" /></figure>}
               {(entry.id === 'documentos-uraa' || entry.id === 'fut' || entry.id === 'tasas') && <Documents kind={entry.id} />}
               {(entry.url || extraLinks[entry.id]) && (
                 <div class="entry-links">
