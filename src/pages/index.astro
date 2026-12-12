@@ -1,5 +1,7 @@
 ---
 import Site from '../layouts/Site.astro';
+import { Image } from 'astro:assets';
+import communityPhoto from '../assets/comunidad-fisica.png';
 import { admission, campus, curriculum, facultyContact, publications } from '../content';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -50,6 +52,19 @@ const shortcuts = [
           <strong>{item.label}</strong><span>{item.text}</span>
         </a>
       ))}
+    </div>
+  </section>
+  <section class="community-band">
+    <div class="wrap section community-layout">
+      <figure class="community-photo" data-reveal>
+        <Image src={communityPhoto} widths={[480, 800, 1200]} sizes="(max-width: 760px) 92vw, 56vw" format="webp" alt="Docentes y autoridades de Física UNT alrededor de una mesa con equipos de laboratorio" loading="lazy" />
+      </figure>
+      <div data-reveal>
+        <p class="tag">Comunidad</p>
+        <h2>Quienes hacen Física en la UNT</h2>
+        <p>Consulta la plana docente, sus líneas de trabajo y sus publicaciones.</p>
+        <a class="button gold" href={`${base}/comunidad/#docentes`}>Ver plana docente</a>
+      </div>
     </div>
   </section>
   <section class="research-band">

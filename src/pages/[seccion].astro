@@ -1,6 +1,8 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import Site from '../layouts/Site.astro';
+import { Image } from 'astro:assets';
+import communityPhoto from '../assets/comunidad-fisica.png';
 import { sections, publications, facultySource } from '../content';
 import faculty from '../faculty.json';
 
@@ -30,6 +32,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       ))}
     </nav>
     <div class="directory-body">
+      {section.id === 'comunidad' && (
+        <figure class="community-photo directory-photo">
+          <Image src={communityPhoto} widths={[480, 800, 1200]} sizes="(max-width: 760px) 92vw, 70vw" format="webp" alt="Docentes y autoridades de Física UNT alrededor de una mesa con equipos de laboratorio" />
+          <figcaption>Docentes y autoridades en el laboratorio de Física UNT</figcaption>
+        </figure>
+      )}
       {section.groups.map((group) => (
         <section class="directory-group" aria-label={group.title}>
           <p class="tag">{group.title}</p>
