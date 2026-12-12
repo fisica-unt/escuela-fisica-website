@@ -52,9 +52,6 @@ const photo = new URL(socialImage.src, canonical);
         {sections.map((section) => (
           <a href={`${base}/${section.id}/`} aria-current={active === section.id ? 'page' : undefined}>{section.title}</a>
         ))}
-            </div>
-          </details>
-        ))}
         <a href={`${base}/academico/#horario`}>Horarios</a>
       </div>
     </nav>
