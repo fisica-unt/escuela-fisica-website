@@ -1,10 +1,14 @@
 ---
-import '@fontsource-variable/manrope';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/space-grotesk';
 import '../styles/site.css';
+import { Image, getImage } from 'astro:assets';
+import logo from '../assets/logo-fisica.png';
 import { sections, transparency, complaints, admission, facultyContact, campus } from '../content';
 interface Props { title: string; description: string; active?: string }
 const { title, description, active } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const favicon = await getImage({ src: logo, height: 64, format: 'png' });
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const photo = new URL(`${base}/media/optica.webp`, canonical);
 ---
@@ -13,7 +17,7 @@ const photo = new URL(`${base}/media/optica.webp`, canonical);
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#791a2a" />
+  <meta name="theme-color" content="#c60027" />
   <meta name="description" content={description} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
@@ -22,7 +26,7 @@ const photo = new URL(`${base}/media/optica.webp`, canonical);
   <meta property="og:url" content={canonical.href} />
   <meta property="og:image" content={photo.href} />
   <link rel="canonical" href={canonical.href} />
-  <link rel="icon" href={`${base}/mark.svg`} />
+  <link rel="icon" href={favicon.src} type="image/png" />
   <title>{title}</title>
 </head>
 <body>
@@ -36,7 +40,7 @@ const photo = new URL(`${base}/media/optica.webp`, canonical);
   <header class="site-header">
     <div class="wrap header-inner">
       <a href={`${base}/`} class="brand">
-        <img src={`${base}/mark.svg`} width="48" height="48" alt="" />
+        <span class="brand-mark"><Image src={logo} height={112} format="webp" alt="" /></span>
         <span>Escuela Profesional de Física<small>Facultad de Ciencias Físicas y Matemáticas</small></span>
       </a>
       <a href={admission} class="button primary">Admisión UNT</a>
