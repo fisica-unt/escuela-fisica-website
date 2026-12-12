@@ -1,0 +1,139 @@
+---
+import { admission } from '../content';
+const modes = [
+  { title: 'Examen ordinario', count: '16 vacantes', description: 'Para quienes terminaron la educación básica. El ingreso se determina por orden de mérito en el examen de admisión.', icon: 'M3 5h7a2 2 0 0 1 2 2v13a3 3 0 0 0-3-3H3zM21 5h-7a2 2 0 0 0-2 2m9-2v12h-6a3 3 0 0 0-3 3' },
+  { title: 'Vía CEPUNT', count: '12 vacantes', description: 'Para estudiantes del Centro Preuniversitario de la UNT. La evaluación se realiza mediante exámenes sumativos.', icon: 'm12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z' },
+  { title: 'Examen extraordinario', count: '7 vacantes', description: 'El cuadro de Física distingue cupos para premios de excelencia, personas con discapacidad, deportistas calificados y víctimas de la violencia.', icon: 'M17 8a5 5 0 1 1-10 0 5 5 0 0 1 10 0Zm-8 4-2 9 5-3 5 3-2-9' },
+];
+const resources = [
+  { label: 'Guía del postulante', href: 'https://www.admisionunt.info/index.php/guiapostulante' },
+  { label: 'Cronograma de admisión', href: 'https://www.admisionunt.info/cronograma' },
+  { label: 'Cuadro oficial de vacantes', href: 'https://www.admisionunt.info/vacantes' },
+  { label: 'Estadísticas de postulantes e ingresantes', href: 'https://www.admisionunt.info/estadistica' },
+  { label: 'Reglamentos de admisión', href: 'https://www.admisionunt.info/reglamentos' },
+];
+const cap = 'm2 9 10-5 10 5-10 5zm5 3v5a8 8 0 0 0 10 0v-5m5-3v6';
+---
+<a class="admission-tab" href={admission} data-admission-trigger>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d={cap}/></svg>
+  <span>Admisión</span>
+</a>
+<dialog id="panel-admision" class="admission-panel" aria-labelledby="admission-title">
+  <div class="admission-shell">
+    <header class="admission-heading">
+      <div>
+        <p>Admisión 2027-II · Trujillo</p>
+        <h2 id="admission-title">¿Cómo postular?</h2>
+      </div>
+      <form method="dialog"><button class="admission-close" type="submit" aria-label="Cerrar panel de admisión" autofocus>×</button></form>
+    </header>
+    <div class="admission-scroll" role="region" aria-label="Modalidades y recursos para postular" tabindex="0">
+      <p class="admission-intro">Conoce las modalidades para ingresar a la Escuela Profesional de Física de la UNT.</p>
+      {modes.map((mode) => (
+        <article class="admission-mode">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d={mode.icon}/></svg>{mode.title}</h3>
+          <p>{mode.description}</p>
+          <strong>{mode.count}</strong>
+        </article>
+      ))}
+      <section class="admission-info">
+        <h3>Antes de inscribirte</h3>
+        <p>Revisa qué documentos, foto y comprobante pide tu modalidad. Los requisitos para traslados y segunda profesión se consultan por separado.</p>
+        <a href="https://www.admisionunt.info/requisitos">Ver requisitos por modalidad</a>
+      </section>
+      <section class="admission-info">
+        <h3>Recursos para postulantes</h3>
+        <ul>{resources.map(({label, href}) => <li><a href={href}>{label}</a></li>)}</ul>
+      </section>
+    </div>
+    <div class="admission-footer"><a class="button gold" href={admission}>Portal de Admisión UNT</a></div>
+  </div>
+</dialog>
+<script>
+  const panel = document.querySelector<HTMLDialogElement>('#panel-admision');
+  if (panel && typeof panel.showModal === 'function') {
+    let opener: HTMLAnchorElement | undefined;
+    for (const trigger of document.querySelectorAll<HTMLAnchorElement>('[data-admission-trigger]')) {
+      trigger.setAttribute('aria-haspopup', 'dialog');
+      trigger.setAttribute('aria-controls', panel.id);
+      trigger.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        if (panel.open) return;
+        opener = trigger;
+        panel.showModal();
+      });
+    }
+    panel.addEventListener('click', (event) => {
+      if (event.target === panel) panel.close();
+    });
+    panel.addEventListener('close', () => opener?.focus());
+  }
+</script>
+<style>
+  .admission-tab {
+    position: fixed;
+    z-index: 4;
+    left: 0;
+    top: 47%;
+    display: grid;
+    justify-items: center;
+    gap: .65rem;
+    padding: .8rem .43rem;
+    border-radius: 0 .6rem .6rem 0;
+    background: var(--gold);
+    color: var(--ink);
+    font: 700 .875rem/1 var(--display);
+    letter-spacing: .12em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .admission-tab:focus-visible { outline-offset: -3px; }
+  .admission-tab span { writing-mode: vertical-rl; rotate: 180deg; }
+  .admission-tab svg, .admission-mode svg { width: 1.3rem; height: 1.3rem; flex-shrink: 0; }
+  .admission-panel {
+    position: fixed;
+    inset: 0 auto 0 0;
+    margin: auto 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0 1.15rem 1.15rem 0;
+    width: min(29rem, calc(100% - 1.15rem));
+    max-width: none;
+    max-height: min(calc(100dvh - 1rem), 48rem);
+    background: #8b0620;
+    color: white;
+    overflow: hidden;
+  }
+  .admission-panel[open] { animation: admission-slide .28s ease-out both; }
+  @keyframes admission-slide { from { transform: translateX(-100%); opacity: .6; } }
+  .admission-panel::backdrop { background: #15151878; }
+  :global(body:has(.admission-panel[open])) { overflow: hidden; }
+  .admission-shell { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; max-height: inherit; }
+  .admission-heading, .admission-footer { padding: 1rem clamp(.95rem, 4vw, 1.5rem); }
+  .admission-heading { display: flex; justify-content: space-between; align-items: start; gap: .5rem; border-bottom: 1px solid #fff5; }
+  .admission-heading p { color: var(--gold); font-size: .875rem; font-weight: 700; margin-bottom: .35rem; }
+  .admission-heading h2 { font-size: clamp(1.85rem, 7vw, 3rem); }
+  .admission-close { display: grid; place-items: center; color: white; background: #fff1; border: 1px solid #fff8; border-radius: .45rem; cursor: pointer; width: 2.75rem; height: 2.75rem; font: 500 1.65rem/1 var(--display); }
+  .admission-close:hover { background: #fff3; }
+  .admission-scroll { overflow: auto; overscroll-behavior: contain; scrollbar-color: var(--gold) #78011a; scrollbar-width: thin; padding: 1rem clamp(.95rem, 4vw, 1.5rem); }
+  .admission-scroll:focus-visible { outline-offset: -3px; }
+  .admission-intro { margin-bottom: .9rem; }
+  .admission-mode { background: #fff1; border: 1px solid #fff5; border-radius: .65rem; padding: .85rem 1rem; margin-bottom: .65rem; }
+  .admission-mode h3 { display: flex; align-items: center; gap: .45rem; font-size: 1.22rem; line-height: 1.2; }
+  .admission-mode h3 svg { color: var(--gold); }
+  .admission-mode p, .admission-info p { margin-top: .42rem; font-size: .9375rem; }
+  .admission-mode strong { display: inline-block; margin-top: .55rem; padding: .16rem .52rem; border-radius: .3rem; background: var(--gold); color: var(--ink); font-size: .875rem; }
+  .admission-info { margin-top: 1.2rem; }
+  .admission-info h3 { color: var(--gold); }
+  .admission-info a { display: inline-block; margin-top: .15rem; padding-block: .22rem; }
+  .admission-info ul { list-style: none; padding: 0; margin: .2rem 0 0; }
+  .admission-footer { border-top: 1px solid #fff5; }
+  .admission-footer a { width: 100%; }
+  .admission-footer a:focus-visible { outline-color: white; }
+  @media (max-width: 760px) {
+    .admission-tab { inset: auto .7rem max(.7rem, env(safe-area-inset-bottom)) auto; display: flex; align-items: center; border-radius: .6rem; padding: .65rem .7rem; letter-spacing: .025em; }
+    .admission-tab span { writing-mode: horizontal-tb; rotate: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .admission-panel[open] { animation: none; } }
+</style>
