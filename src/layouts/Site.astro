@@ -6,7 +6,7 @@ import AdmissionPanel from '../components/AdmissionPanel.astro';
 import { Image, getImage } from 'astro:assets';
 import logo from '../assets/logo-fisica.png';
 import awardPhoto from '../assets/equipo-quanta.jpg';
-import { sections, transparency, complaints, admission, facultyContact, campus } from '../content';
+import { sections, transparency, complaints, facultyContact, campus } from '../content';
 interface Props { title: string; description: string; active?: string }
 const { title, description, active } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -20,7 +20,7 @@ const photo = new URL(socialImage.src, canonical);
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#c60027" />
+  <meta name="theme-color" content="#bd0026" />
   <meta name="description" content={description} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
@@ -46,15 +46,12 @@ const photo = new URL(socialImage.src, canonical);
         <span class="brand-mark"><Image src={logo} height={112} format="webp" alt="" /></span>
         <span>Escuela Profesional de Física<small>Facultad de Ciencias Físicas y Matemáticas</small></span>
       </a>
-      <a target="_blank" rel="noopener" href={admission} class="button primary" data-admission-trigger>Admisión UNT</a>
-    </div>
-    <nav class="main-nav" aria-label="Navegación principal">
-      <div class="wrap nav-inner">
+      <nav class="main-nav nav-inner" aria-label="Navegación principal">
         {sections.map((section) => (
           <a href={`${base}/${section.id}/`} aria-current={active === section.id ? 'page' : undefined}>{section.title}</a>
         ))}
-      </div>
-    </nav>
+      </nav>
+    </div>
   </header>
   <main id="contenido"><slot /></main>
   <AdmissionPanel />
