@@ -3,6 +3,7 @@ import Site from '../layouts/Site.astro';
 import { Image } from 'astro:assets';
 import communityPhoto from '../assets/comunidad-fisica.png';
 import awardPhoto from '../assets/equipo-quanta.jpg';
+import { physicsGraduates, physicsRepository } from '../indicators';
 import { admission, campus, facultyContact, publications } from '../content';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -23,21 +24,21 @@ const shortcuts = [
         <h1>Escuela Profesional de <em>Física</em></h1>
         <p>Formación teórica y experimental para estudiar la materia, la energía y sus interacciones.</p>
         <div class="hero-actions">
-          <a class="button gold" href={`${base}/academico/#curriculo`}>Ver plan de estudios</a>
-          <a class="text-link" href={`${base}/escuela/`}>Conoce la Escuela</a>
+          <a target="_blank" rel="noopener" class="button gold" href={`${base}/academico/#curriculo`}>Ver plan de estudios</a>
+          <a target="_blank" rel="noopener" class="text-link" href={`${base}/escuela/`}>Conoce la Escuela</a>
         </div>
       </div>
       <figure class="hero-image award-image">
         <Image src={awardPhoto} widths={[480, 800, 1280]} sizes="(max-width: 760px) 100vw, 65vw" format="webp" alt="El equipo de Física UNT sostiene el trofeo en el auditorio del congreso" loading="eager" fetchpriority="high" />
-        <figcaption><a href={awardNews}>Primer puesto · Física Teórica y Computacional</a></figcaption>
+        <figcaption><a target="_blank" rel="noopener" href={awardNews}>Primer puesto · Física Teórica y Computacional</a></figcaption>
       </figure>
     </div>
   </section>
-  <section class="facts" aria-label="Datos del programa según el currículo publicado">
+  <section class="facts" aria-label="Egresados, producción académica y logros">
     <div class="wrap facts-inner">
-      <a href={`${base}/escuela/#historia`}><strong>1961</strong><span>Física integra la Facultad desde su creación</span></a>
-      <a href={`${base}/academico/#curriculo`}><strong>10</strong><span>semestres en el currículo de 2018</span></a>
-      <a href={`${base}/escuela/#perfil-egreso`}><strong>Licenciatura</strong><span>título profesional en Física</span></a>
+      <a target="_blank" rel="noopener" href={`${base}/comunidad/#egresados`}><strong>{physicsGraduates.reduce((total, year) => total + year.count, 0)}</strong><span>Egresados de Física entre 2018 y 2024</span></a>
+      <a target="_blank" rel="noopener" href={`${base}/investigacion/#tesis`}><strong>{physicsRepository.entries}</strong><span>Registros indexados en UNITRU-Tesis para «{physicsRepository.query}»</span></a>
+      <a target="_blank" rel="noopener" href={awardNews}><strong>1.er puesto</strong><span>QUANTA · Física Teórica y Computacional, Congreso Internacional de Semilleros 2025</span></a>
     </div>
   </section>
   <section class="wrap section" aria-labelledby="accesos">
@@ -45,7 +46,7 @@ const shortcuts = [
     <h2 id="accesos">Explora la Escuela</h2>
     <div class="shortcut-grid">
       {shortcuts.map((item) => (
-        <a href={`${base}/${item.href}`} data-reveal>
+        <a target="_blank" rel="noopener" href={`${base}/${item.href}`} data-reveal>
           <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d={item.icon}/></svg>
           <strong>{item.label}</strong><span>{item.text}</span>
         </a>
@@ -61,7 +62,7 @@ const shortcuts = [
         <p class="tag">Comunidad</p>
         <h2>Quienes hacen Física en la UNT</h2>
         <p>Consulta la plana docente, sus líneas de trabajo y sus publicaciones.</p>
-        <a class="button gold" href={`${base}/comunidad/#docentes`}>Ver plana docente</a>
+        <a target="_blank" rel="noopener" class="button gold" href={`${base}/comunidad/#docentes`}>Ver plana docente</a>
       </div>
     </div>
   </section>
@@ -70,12 +71,15 @@ const shortcuts = [
       <div data-reveal>
         <p class="tag">Investigación</p><h2>Física en publicación</h2>
         <p class="award-summary">El semillero QUANTA ganó el primer puesto en Física Teórica y Computacional en el IV Congreso Internacional de Semilleros de Investigación e Innovación 2025 con una simulación de interacciones entre partículas.</p>
-        <a class="text-link" href={awardNews}>Leer la nota de la UNT</a><br />
-        <a class="text-link" href={`${base}/investigacion/#publicaciones`}>Ver la selección de artículos</a>
+        <a target="_blank" rel="noopener" class="text-link" href={awardNews}>Leer la nota de la UNT</a><br />
+        <a target="_blank" rel="noopener" class="text-link" href={`${base}/investigacion/#publicaciones`}>Ver la selección de artículos</a>
       </div>
       <ul class="article-list">
         {publications.slice(0, 3).map((paper) => (
-          <li data-reveal><a href={paper.url}><span>{paper.journal}</span><strong>{paper.title}</strong></a></li>
+          <li data-reveal>
+            <a target="_blank" rel="noopener" class="paper-title" href={paper.url}><span>{paper.journal}</span><strong>{paper.title}</strong></a>
+            <a target="_blank" rel="noopener" class="button gold publication-pdf" href={paper.pdf} aria-label={`Descargar PDF de ${paper.title}`}>Descargar PDF</a>
+          </li>
         ))}
       </ul>
     </div>
@@ -87,14 +91,14 @@ const shortcuts = [
       <address>
         Facultad de Ciencias Físicas y Matemáticas<br />
         Ciudad Universitaria · Av. Juan Pablo II s/n, Trujillo<br />
-        <a href={facultyContact}>facfym@unitru.edu.pe</a> · Decanato
+        <a target="_blank" rel="noopener" href={facultyContact}>facfym@unitru.edu.pe</a> · Decanato
       </address>
-      <a class="button primary" href={campus}>Ver mapa oficial del campus</a>
-      <a class="text-link" href={admission} data-admission-trigger>Consultar admisión</a>
+      <a target="_blank" rel="noopener" class="button primary" href={campus}>Ver mapa oficial del campus</a>
+      <a target="_blank" rel="noopener" class="text-link" href={admission} data-admission-trigger>Consultar admisión</a>
     </div>
     <figure class="campus-figure">
       <img src={`${base}/campus-unt.svg`} width="1000" height="999" alt="Croquis de Ciudad Universitaria. La Facultad de Ciencias Físicas y Matemáticas se destaca en rojo y la puerta principal en amarillo." loading="lazy" />
-      <figcaption>Plano adaptado del <a href={campus}>mapa de la UNT</a> · © <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a></figcaption>
+      <figcaption>Plano adaptado del <a target="_blank" rel="noopener" href={campus}>mapa de la UNT</a> · © <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a></figcaption>
     </figure>
   </section>
 </Site>

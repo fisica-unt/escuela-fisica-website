@@ -18,9 +18,9 @@ const fees = [
   ['Tercera matrícula de nivelación', '22.00'], ['Constancias académicas', '15.00'], ['Certificado de estudios por cada año', '15.00'],
 ];
 const guides = [
-  { title: 'Carné universitario', file: 'manual-carne-universitario.pdf', text: 'Selecciona solicitud regular, renovación o duplicado. Para duplicados por pérdida, el manual pide adjuntar la denuncia policial.' },
-  { title: 'Certificado de estudios', file: 'manual-certificado-estudios.pdf', text: 'Selecciona certificado de estudios y la unidad que corresponde. El manual pide cargar la firma en JPG, el comprobante en PDF y los requisitos que se indiquen.' },
-  { title: 'Carpeta de grado o título', file: 'manual-carpeta-grado-titulo.pdf', text: 'Elige Elaboración de carpeta, tu unidad y el tipo de trámite. Adjunta la firma en JPG, el comprobante en PDF y los documentos requeridos.' },
+  { title: 'Carné universitario', icon: 'M3 5h18v14H3zM7 10h4v4H7zM14 10h4m-4 4h4', file: 'manual-carne-universitario.pdf', text: 'Selecciona solicitud regular, renovación o duplicado. Para duplicados por pérdida, el manual pide adjuntar la denuncia policial.' },
+  { title: 'Certificado de estudios', icon: 'M5 3h14v18H5zM8 7h8m-8 4h8m-8 4h5m2 3 1-1 1 1', file: 'manual-certificado-estudios.pdf', text: 'Selecciona certificado de estudios y la unidad que corresponde. El manual pide cargar la firma en JPG, el comprobante en PDF y los requisitos que se indiquen.' },
+  { title: 'Carpeta de grado o título', icon: 'M3 6h6l2 3h10v11H3zM3 6V4h6l2 2h9v3', file: 'manual-carpeta-grado-titulo.pdf', text: 'Elige Elaboración de carpeta, tu unidad y el tipo de trámite. Adjunta la firma en JPG, el comprobante en PDF y los documentos requeridos.' },
 ];
 ---
 {kind === 'tasas' && <>
@@ -34,7 +34,7 @@ const guides = [
       </table>
     </div>
   </details>
-  <a class="button primary document-action" href={`${docs}tasas-educativas.pdf`} download>Descargar tabla original (PDF)</a>
+  <a target="_blank" rel="noopener" class="button primary document-action" href={`${docs}tasas-educativas.pdf`} download>Descargar tabla original (PDF)</a>
 </>}
 {kind === 'fut' && <>
   <ol class="entry-details">
@@ -42,7 +42,7 @@ const guides = [
     <li>Indica qué solicitas, enumera los documentos que adjuntas e identifica el procedimiento del TUPA.</li>
     <li>Fecha y firma la solicitud. Conserva la constancia o el desglosable de recepción.</li>
   </ol>
-  <a class="button primary document-action" href={`${docs}formato-unico-de-tramite.pdf`} download>Descargar formato F-001 (PDF)</a>
+  <a target="_blank" rel="noopener" class="button primary document-action" href={`${docs}formato-unico-de-tramite.pdf`} download>Descargar formato F-001 (PDF)</a>
 </>}
 {kind === 'documentos-uraa' && <>
   <ol class="entry-details">
@@ -50,7 +50,7 @@ const guides = [
     <li>Inicia sesión y registra el trámite indicando la unidad y el tipo de solicitud.</li>
     <li>Carga los documentos que solicite el formulario. Guarda la confirmación y revisa el estado del expediente en el portal.</li>
   </ol>
-  <div class="document-cards">{guides.map(({title, file, text}) => (
-    <div><h3>{title}</h3><p>{text}</p><a class="text-link" href={`${docs}${file}`} download>Descargar manual (PDF)</a></div>
+  <div class="document-cards">{guides.map(({title, icon, file, text}) => (
+    <div><svg class="document-icon" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d={icon}/></svg><h3>{title}</h3><p>{text}</p><a target="_blank" rel="noopener" class="text-link" href={`${docs}${file}`} download>Descargar manual (PDF)</a></div>
   ))}</div>
 </>}

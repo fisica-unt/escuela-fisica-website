@@ -14,7 +14,7 @@ const resources = [
 ];
 const cap = 'm2 9 10-5 10 5-10 5zm5 3v5a8 8 0 0 0 10 0v-5m5-3v6';
 ---
-<a class="admission-tab" href={admission} data-admission-trigger>
+<a target="_blank" rel="noopener" class="admission-tab" href={admission} data-admission-trigger>
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d={cap}/></svg>
   <span>Admisión</span>
 </a>
@@ -39,14 +39,14 @@ const cap = 'm2 9 10-5 10 5-10 5zm5 3v5a8 8 0 0 0 10 0v-5m5-3v6';
       <section class="admission-info">
         <h3>Antes de inscribirte</h3>
         <p>Revisa qué documentos, foto y comprobante pide tu modalidad. Los requisitos para traslados y segunda profesión se consultan por separado.</p>
-        <a href="https://www.admisionunt.info/requisitos">Ver requisitos por modalidad</a>
+        <a target="_blank" rel="noopener" href="https://www.admisionunt.info/requisitos">Ver requisitos por modalidad</a>
       </section>
       <section class="admission-info">
         <h3>Recursos para postulantes</h3>
-        <ul>{resources.map(({label, href}) => <li><a href={href}>{label}</a></li>)}</ul>
+        <ul>{resources.map(({label, href}) => <li><a target="_blank" rel="noopener" href={href}>{label}</a></li>)}</ul>
       </section>
     </div>
-    <div class="admission-footer"><a class="button gold" href={admission}>Portal de Admisión UNT</a></div>
+    <div class="admission-footer"><a target="_blank" rel="noopener" class="button gold" href={admission}>Portal de Admisión UNT</a></div>
   </div>
 </dialog>
 <script>

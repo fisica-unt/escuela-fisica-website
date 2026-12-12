@@ -36,24 +36,24 @@ const photo = new URL(socialImage.src, canonical);
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <div class="utility">
     <div class="wrap utility-inner">
-      <a href="https://unitru.edu.pe/">Universidad Nacional de Trujillo</a>
-      <div><a href="https://suv.unitru.edu.pe/">SUV</a><a href="https://aulavirtual2.unitru.edu.pe/">Aula virtual</a><a href={`${base}/#contacto`}>Contacto</a></div>
+      <a target="_blank" rel="noopener" href="https://unitru.edu.pe/">Universidad Nacional de Trujillo</a>
+      <div><a target="_blank" rel="noopener" href="https://suv.unitru.edu.pe/">SUV</a><a target="_blank" rel="noopener" href="https://aulavirtual2.unitru.edu.pe/">Aula virtual</a><a target="_blank" rel="noopener" href={`${base}/#contacto`}>Contacto</a></div>
     </div>
   </div>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a href={`${base}/`} class="brand">
+      <a target="_blank" rel="noopener" href={`${base}/`} class="brand">
         <span class="brand-mark"><Image src={logo} height={112} format="webp" alt="" /></span>
         <span>Escuela Profesional de Física<small>Facultad de Ciencias Físicas y Matemáticas</small></span>
       </a>
-      <a href={admission} class="button primary" data-admission-trigger>Admisión UNT</a>
+      <a target="_blank" rel="noopener" href={admission} class="button primary" data-admission-trigger>Admisión UNT</a>
     </div>
     <nav class="main-nav" aria-label="Navegación principal">
       <div class="wrap nav-inner">
         {sections.map((section) => (
-          <a href={`${base}/${section.id}/`} aria-current={active === section.id ? 'page' : undefined}>{section.title}</a>
+          <a target="_blank" rel="noopener" href={`${base}/${section.id}/`} aria-current={active === section.id ? 'page' : undefined}>{section.title}</a>
         ))}
-        <a href={`${base}/academico/#horario`}>Horarios</a>
+        <a target="_blank" rel="noopener" href={`${base}/servicios/#horario-atencion`}>Horarios</a>
       </div>
     </nav>
   </header>
@@ -68,17 +68,17 @@ const photo = new URL(socialImage.src, canonical);
         </div>
         <div class="footer-links">
           <h2>Encuéntranos</h2>
-          <a href={facultyContact}>facfym@unitru.edu.pe</a>
-          <a href={campus}>Mapa de Ciudad Universitaria</a>
+          <a target="_blank" rel="noopener" href={facultyContact}>facfym@unitru.edu.pe</a>
+          <a target="_blank" rel="noopener" href={campus}>Mapa de Ciudad Universitaria</a>
         </div>
         <div class="footer-links">
           <h2>Atención institucional</h2>
-          <a href={transparency}>Transparencia y acceso a la información</a>
-          <a href={complaints}>Libro de Reclamaciones</a>
+          <a target="_blank" rel="noopener" href={transparency}>Transparencia y acceso a la información</a>
+          <a target="_blank" rel="noopener" href={complaints}>Libro de Reclamaciones</a>
         </div>
       </div>
       <div class="footer-bottom"><p>© {new Date().getUTCFullYear()} Escuela Profesional de Física · Universidad Nacional de Trujillo. Todos los derechos reservados.</p>
-        <a href="#contenido">Volver al inicio de la página</a></div>
+        <a target="_blank" rel="noopener" href="#contenido">Volver al inicio de la página</a></div>
     </div>
   </footer>
   <script>
